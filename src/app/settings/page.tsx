@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { providerHealth } from "@/lib/providers/mock";
 import { CHAINS } from "@/lib/types";
 import { Card, PhaseTag, SectionTitle, StatusDot } from "@/components/ui";
@@ -5,6 +6,14 @@ import { Card, PhaseTag, SectionTitle, StatusDot } from "@/components/ui";
 export default function SettingsPage() {
   return (
     <div className="space-y-4">
+      <Card>
+        <SectionTitle>System</SectionTitle>
+        <div className="p-4 text-[12px]">
+          <Link href="/settings/system-health" className="text-accent hover:underline">
+            System health → live status of web, database, worker, queues and every provider
+          </Link>
+        </div>
+      </Card>
       <Card>
         <SectionTitle>Providers — swap adapters without touching the UI</SectionTitle>
         <ul className="divide-y divide-line/60">

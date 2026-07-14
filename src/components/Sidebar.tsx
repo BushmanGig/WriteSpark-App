@@ -66,6 +66,21 @@ export function Sidebar() {
       </nav>
       <div className="border-t border-line px-4 py-3 text-[10px] leading-relaxed text-dim">
         Research platform. Nothing here is financial advice; no token is guaranteed to rise.
+        <span className="mt-1.5 flex flex-wrap gap-x-2 gap-y-0.5">
+          {[
+            ["/methodology", "Methodology"],
+            ["/risk-disclosure", "Risk"],
+            ["/privacy", "Privacy"],
+            ["/terms", "Terms"],
+            ["/data-sources", "Data"],
+            ["/status", "Status"],
+            ["/contact", "Contact"],
+          ].map(([href, label]) => (
+            <Link key={href} href={href} className="hover:text-ink">
+              {label}
+            </Link>
+          ))}
+        </span>
       </div>
     </aside>
   );

@@ -36,10 +36,10 @@ export default function CommandCentre() {
     <div className="space-y-4">
       {/* Market pulse */}
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
-        <PulseTile label="Meme mentions 24h" value={compact(marketPulse.totalMentions24h)} sub={marketPulse.mentionVelocity} />
-        <PulseTile label="Mention velocity" value="+38%" sub="vs prior 24h" />
+        <PulseTile label="Meme mentions 24h" value={compact(marketPulse.totalMentions24h)} sub="last 24 hours" />
+        <PulseTile label="Mention velocity" value={marketPulse.mentionVelocity.split(" ")[0]} sub="vs prior 24h" />
         <PulseTile label="Fastest chain" value={marketPulse.fastestChain} sub="by mention growth" />
-        <PulseTile label="Fastest narrative" value="Chain mascots" sub="+140% / 24h" />
+        <PulseTile label="Fastest narrative" value={marketPulse.fastestNarrative.split(" (")[0]} sub={marketPulse.fastestNarrative.includes("(") ? marketPulse.fastestNarrative.split(" (")[1].replace(")", "") + " / 24h" : "—"} />
         <PulseTile label="Strong signals" value={String(marketPulse.strongSignals)} sub="Runner Score ≥ 70" />
         <PulseTile label="High-risk launches" value={String(marketPulse.highRiskLaunches)} sub="risk score ≥ 60" />
         <PulseTile label="Convergences" value={String(marketPulse.convergenceCount)} sub="last 36h" />
