@@ -95,6 +95,11 @@ export default async function CallerProfile({ params }: { params: Promise<{ id: 
                 ))}
               </div>
             )}
+            <p className="mt-3 border-t border-line pt-2 text-[10px] text-dim">
+              Methodology <span className="num">{a.methodologyVersion}</span> · computed{" "}
+              <span className="num">{a.computedAt.slice(0, 16).replace("T", " ")} UTC</span> — any change to
+              weights or penalties bumps this version.
+            </p>
           </div>
         </Card>
 

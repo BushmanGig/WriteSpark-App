@@ -3,6 +3,10 @@ import { bayesianRate, clamp, mean, median, wilsonInterval } from "./stats";
 
 // Caller Alpha Score — transparent 0–100 score (PRD §8).
 // Every component is returned for display; no mysterious totals.
+// Methodology is versioned: any change to weights, curves or penalties MUST
+// bump this version so historical score_snapshots stay interpretable and the
+// UI can state which methodology produced a number.
+export const ALPHA_METHODOLOGY_VERSION = "caller-alpha/1.1.0";
 
 export interface AlphaComponent {
   key: string;
@@ -29,6 +33,8 @@ export interface CallerAlphaResult {
   ciLow: number;
   ciHigh: number;
   insufficientHistory: boolean;
+  methodologyVersion: string;
+  computedAt: string;
 }
 
 export interface BehaviourSignals {
@@ -177,5 +183,7 @@ export function computeCallerAlpha(calls: Call[], behaviour: BehaviourSignals): 
     ciLow: Math.round(lo * 100),
     ciHigh: Math.round(hi * 100),
     insufficientHistory,
+    methodologyVersion: ALPHA_METHODOLOGY_VERSION,
+    computedAt: new Date().toISOString(),
   };
 }
