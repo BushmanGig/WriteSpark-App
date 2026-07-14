@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Sidebar } from "@/components/Sidebar";
 import { CommandBar, type CommandItem } from "@/components/CommandBar";
-import { MockBanner, StatusDot } from "@/components/ui";
-import { callers, narratives, tokens } from "@/lib/data";
+import { StatusDot } from "@/components/ui";
+import { ModeBanner, ModePill } from "@/components/ModeStatus";
+import { callers, narratives, tokens, NOW, APP_MODE } from "@/lib/data";
 import { shortAddr } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -47,13 +48,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <header className="flex items-center gap-4 border-b border-line bg-surface px-4 py-2.5">
             <CommandBar items={searchIndex()} />
             <div className="ml-auto flex items-center gap-4">
-              <StatusDot live label="ingestion: mock stream" />
-              <StatusDot live label="scores: fresh" />
+              <ModePill />
+              <StatusDot
+                live={APP_MODE === "demo"}
+                label={APP_MODE === "demo" ? "ingestion: seeded stream" : "ingestion: not running"}
+              />
             </div>
           </header>
           <main className="min-w-0 flex-1 overflow-y-auto">
             <div className="mx-auto max-w-[1400px] space-y-4 p-4">
-              <MockBanner />
+              <ModeBanner generatedAt={NOW} />
               {children}
             </div>
           </main>
